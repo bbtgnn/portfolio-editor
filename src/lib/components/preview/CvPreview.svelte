@@ -3,6 +3,7 @@
 	import { t } from '#lib/i18n/index.js';
 	import {
 		formatDateRange,
+		formatPersonalDate,
 		groupSkillsByCategory,
 		parseDescriptionLines,
 		skillLevelMessageKey
@@ -48,17 +49,6 @@
 	const skillGroups = $derived(
 		groupSkillsByCategory(skillEntries, t('previewSkillsUncategorized'))
 	);
-
-	function formatPersonalDate(iso: string, locale: string): string {
-		const date = new Date(iso);
-		if (Number.isNaN(date.getTime())) return iso;
-
-		return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'it-IT', {
-			day: 'numeric',
-			month: 'short',
-			year: 'numeric'
-		}).format(date);
-	}
 </script>
 
 <svelte:head>

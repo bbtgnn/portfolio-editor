@@ -3,6 +3,9 @@ export { default as CvPreviewPane } from './CvPreviewPane.svelte';
 export {
 	formatDateRange,
 	formatMonthYear,
+	formatPersonalDate,
+	parseFlexibleDate,
+	resolveDisplayLocale,
 	groupSkillsByCategory,
 	parseDescriptionLines,
 	skillLevelMessageKey,

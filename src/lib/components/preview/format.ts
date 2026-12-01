@@ -1,11 +1,50 @@
 import type { Skill, SkillLevel } from '#lib/cv/types.js';
 import type { MessageKey } from '#lib/i18n/index.js';
 
-export function formatMonthYear(iso: string, locale = 'it'): string {
-	const date = new Date(iso);
-	if (Number.isNaN(date.getTime())) return iso;
+/** Prefer the browser locale; fall back to document meta (`it` / `en`) or `it-IT`. */
+export function resolveDisplayLocale(documentLocale?: string): string {
+	if (typeof navigator !== 'undefined') {
+		const fromNavigator = navigator.languages?.[0] || navigator.language;
+		if (fromNavigator) return fromNavigator;
+	}
 
-	return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'it-IT', {
+	if (documentLocale === 'en') return 'en-GB';
+	if (documentLocale === 'it') return 'it-IT';
+	if (documentLocale?.trim()) return documentLocale;
+	return 'it-IT';
+}
+
+/** Parse stored dates; treat `YYYY-MM-DD` as a local calendar day (avoid UTC shift). */
+export function parseFlexibleDate(value: string): Date | null {
+	const trimmed = value.trim();
+	if (!trimmed) return null;
+
+	const isoDay = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+	if (isoDay) {
+		const date = new Date(Number(isoDay[1]), Number(isoDay[2]) - 1, Number(isoDay[3]));
+		return Number.isNaN(date.getTime()) ? null : date;
+	}
+
+	const date = new Date(trimmed);
+	return Number.isNaN(date.getTime()) ? null : date;
+}
+
+export function formatMonthYear(iso: string, locale?: string): string {
+	const date = parseFlexibleDate(iso);
+	if (!date) return iso;
+
+	return new Intl.DateTimeFormat(resolveDisplayLocale(locale), {
+		month: 'short',
+		year: 'numeric'
+	}).format(date);
+}
+
+export function formatPersonalDate(iso: string, locale?: string): string {
+	const date = parseFlexibleDate(iso);
+	if (!date) return iso;
+
+	return new Intl.DateTimeFormat(resolveDisplayLocale(locale), {
+		day: 'numeric',
 		month: 'short',
 		year: 'numeric'
 	}).format(date);
@@ -15,7 +54,7 @@ export function formatDateRange(
 	start: string,
 	end: string,
 	currentLabel: string,
-	locale = 'it'
+	locale?: string
 ): string {
 	const startLabel = formatMonthYear(start, locale);
 	if (end === 'current') {
