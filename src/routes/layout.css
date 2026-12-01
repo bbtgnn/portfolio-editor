@@ -7,7 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	--background: oklch(1 0 0);
+	--background: oklch(0.955 0.002 50);
 	--foreground: oklch(0.147 0.004 49.25);
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.147 0.004 49.25);
@@ -17,7 +17,7 @@
 	--primary-foreground: oklch(0.405 0.101 131.063);
 	--secondary: oklch(0.967 0.001 286.375);
 	--secondary-foreground: oklch(0.21 0.006 285.885);
-	--muted: oklch(0.97 0.001 106.424);
+	--muted: oklch(0.91 0.004 50);
 	--muted-foreground: oklch(0.553 0.013 58.071);
 	--accent: oklch(0.841 0.238 128.85);
 	--accent-foreground: oklch(0.405 0.101 131.063);
