@@ -74,10 +74,7 @@
 	<div class="cv-workspace space-y-6">
 		<div class="no-print">
 			<Tabs.Root bind:value={activeTab}>
-				<Tabs.List
-					variant="line"
-					class="no-print h-auto w-full flex-wrap justify-start gap-1"
-				>
+				<Tabs.List class="no-print h-auto w-full flex-wrap justify-start">
 					<Tabs.Trigger value="personal">{t('tabPersonal')}</Tabs.Trigger>
 					<Tabs.Trigger value="work">{t('tabWork')}</Tabs.Trigger>
 					<Tabs.Trigger value="education">{t('tabEducation')}</Tabs.Trigger>
