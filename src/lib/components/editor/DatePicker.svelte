@@ -4,6 +4,7 @@
 		DateFormatter,
 		getLocalTimeZone,
 		parseDate,
+		today,
 		type DateValue
 	} from '@internationalized/date';
 	import CalendarIcon from '@lucide/svelte/icons/calendar';
@@ -36,6 +37,7 @@
 	} = $props();
 
 	let open = $state(false);
+	let calendarPlaceholder = $state<DateValue>(today(getLocalTimeZone()));
 
 	const locale = resolveDisplayLocale();
 	const formatter = new DateFormatter(locale, {
@@ -47,7 +49,7 @@
 	const currentYear = new Date().getFullYear();
 	const years = Array.from({ length: 111 }, (_, index) => currentYear - 100 + index);
 
-	function toCalendarDate(raw: string | undefined): CalendarDate | undefined {
+	function toCalendarDate(raw: string | undefined): DateValue | undefined {
 		const trimmed = raw?.trim();
 		if (!trimmed || trimmed === 'current') return undefined;
 
@@ -64,21 +66,23 @@
 		}
 	}
 
-	const calendarValue = $derived(toCalendarDate(value));
+	/** Transform ISO string ↔ CalendarDate for `bind:value` without an $effect. */
+	const selected = {
+		get value(): DateValue | undefined {
+			return toCalendarDate(value);
+		},
+		set value(next: DateValue | undefined) {
+			if (next) calendarPlaceholder = next;
+			onValueChange(next ? next.toString() : undefined);
+			open = false;
+		}
+	};
 
 	const displayLabel = $derived.by(() => {
-		if (!calendarValue) return undefined;
-		return formatter.format(calendarValue.toDate(getLocalTimeZone()));
+		const current = toCalendarDate(value);
+		if (!current) return undefined;
+		return formatter.format(current.toDate(getLocalTimeZone()));
 	});
-
-	function handleCalendarChange(next: DateValue | undefined): void {
-		open = false;
-		if (!next) {
-			onValueChange(undefined);
-			return;
-		}
-		onValueChange(next.toString());
-	}
 
 	function handleClear(event: MouseEvent): void {
 		event.preventDefault();
@@ -93,6 +97,7 @@
 		{#snippet child({ props })}
 			<Button
 				{...props}
+				type="button"
 				variant="outline"
 				{disabled}
 				class={cn(
@@ -113,10 +118,10 @@
 			locale={locale}
 			captionLayout="dropdown"
 			{years}
-			value={calendarValue}
-			onValueChange={handleCalendarChange}
+			bind:value={selected.value}
+			bind:placeholder={calendarPlaceholder}
 		/>
-		{#if allowClear && calendarValue}
+		{#if allowClear && displayLabel}
 			<div class="border-t p-2">
 				<Button type="button" variant="ghost" size="sm" class="w-full" onclick={handleClear}>
 					{t('datePickerClear')}
