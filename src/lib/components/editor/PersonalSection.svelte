@@ -4,6 +4,7 @@
 	import { Label } from '#lib/components/ui/label/index.js';
 	import { cv, updatePersonal } from '#lib/cv/index.js';
 	import { t } from '#lib/i18n/index.js';
+	import DatePicker from './DatePicker.svelte';
 
 	function optionalPatch(value: string): string | undefined {
 		const trimmed = value.trim();
@@ -28,11 +29,11 @@
 			</div>
 			<div class="space-y-2">
 				<Label for="personal-date-of-birth">{t('fieldDateOfBirth')}</Label>
-				<Input
+				<DatePicker
 					id="personal-date-of-birth"
 					value={cv.document.personal.dateOfBirth ?? ''}
-					oninput={(event) => {
-						updatePersonal({ dateOfBirth: optionalPatch(event.currentTarget.value) });
+					onValueChange={(iso) => {
+						updatePersonal({ dateOfBirth: iso });
 					}}
 				/>
 			</div>

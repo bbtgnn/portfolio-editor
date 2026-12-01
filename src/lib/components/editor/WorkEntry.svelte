@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getLocalTimeZone, today } from '@internationalized/date';
 	import type { CvLink, WorkExperience } from '#lib/cv/index.js';
 	import { removeWork, reorderWork, updateWork } from '#lib/cv/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -7,6 +8,7 @@
 	import { Label } from '#lib/components/ui/label/index.js';
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import { t } from '#lib/i18n/index.js';
+	import DatePicker from './DatePicker.svelte';
 	import ReorderControls from './ReorderControls.svelte';
 
 	let {
@@ -29,6 +31,10 @@
 		return trimmed === '' ? undefined : value;
 	}
 
+	function todayIso(): string {
+		return today(getLocalTimeZone()).toString();
+	}
+
 	function handleCurrentChange(event: Event): void {
 		const checked = (event.currentTarget as HTMLInputElement).checked;
 		if (checked) {
@@ -38,7 +44,7 @@
 			updateWork(entry.id, { endDate: 'current' });
 			return;
 		}
-		updateWork(entry.id, { endDate: previousEndDate || '' });
+		updateWork(entry.id, { endDate: previousEndDate || todayIso() });
 	}
 
 	function setLinks(next: CvLink[]): void {
@@ -103,24 +109,23 @@
 		<div class="grid gap-4 sm:grid-cols-2">
 			<div class="space-y-2">
 				<Label for="work-{entry.id}-start">{t('fieldStartDate')}</Label>
-				<Input
+				<DatePicker
 					id="work-{entry.id}-start"
 					value={entry.startDate}
-					oninput={(event) => {
-						updateWork(entry.id, { startDate: event.currentTarget.value });
+					onValueChange={(iso) => {
+						updateWork(entry.id, { startDate: iso ?? '' });
 					}}
 				/>
 			</div>
 			<div class="space-y-2">
 				<Label for="work-{entry.id}-end">{t('fieldEndDate')}</Label>
-				<Input
+				<DatePicker
 					id="work-{entry.id}-end"
 					value={isCurrent ? '' : entry.endDate}
 					disabled={isCurrent}
-					oninput={(event) => {
-						const value = event.currentTarget.value;
-						previousEndDate = value;
-						updateWork(entry.id, { endDate: value });
+					onValueChange={(iso) => {
+						previousEndDate = iso ?? todayIso();
+						updateWork(entry.id, { endDate: iso ?? '' });
 					}}
 				/>
 			</div>

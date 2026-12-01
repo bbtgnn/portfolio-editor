@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getLocalTimeZone, today } from '@internationalized/date';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -10,6 +11,7 @@
 		type Education
 	} from '#lib/cv/index.js';
 	import { t } from '#lib/i18n/index.js';
+	import DatePicker from './DatePicker.svelte';
 	import ReorderControls from './ReorderControls.svelte';
 
 	let {
@@ -31,6 +33,10 @@
 		return trimmed === '' ? undefined : value;
 	}
 
+	function todayIso(): string {
+		return today(getLocalTimeZone()).toString();
+	}
+
 	function handleCurrentChange(event: Event): void {
 		const checked = (event.currentTarget as HTMLInputElement).checked;
 		if (checked) {
@@ -40,7 +46,7 @@
 			updateEducation(entry.id, { endDate: 'current' });
 			return;
 		}
-		updateEducation(entry.id, { endDate: previousEndDate || '' });
+		updateEducation(entry.id, { endDate: previousEndDate || todayIso() });
 	}
 
 	function handleDelete(): void {
@@ -89,24 +95,23 @@
 		<div class="grid gap-4 sm:grid-cols-2">
 			<div class="space-y-2">
 				<Label for={`edu-start-${entry.id}`}>{t('fieldStartDate')}</Label>
-				<Input
+				<DatePicker
 					id={`edu-start-${entry.id}`}
 					value={entry.startDate}
-					oninput={(event) => {
-						updateEducation(entry.id, { startDate: event.currentTarget.value });
+					onValueChange={(iso) => {
+						updateEducation(entry.id, { startDate: iso ?? '' });
 					}}
 				/>
 			</div>
 			<div class="space-y-2">
 				<Label for={`edu-end-${entry.id}`}>{t('fieldEndDate')}</Label>
-				<Input
+				<DatePicker
 					id={`edu-end-${entry.id}`}
 					value={isCurrent ? '' : entry.endDate}
 					disabled={isCurrent}
-					oninput={(event) => {
-						const value = event.currentTarget.value;
-						previousEndDate = value;
-						updateEducation(entry.id, { endDate: value });
+					onValueChange={(iso) => {
+						previousEndDate = iso ?? todayIso();
+						updateEducation(entry.id, { endDate: iso ?? '' });
 					}}
 				/>
 			</div>

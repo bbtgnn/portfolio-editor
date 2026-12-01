@@ -48,6 +48,9 @@ export const it = {
 	fieldDateOfBirth: 'Data di nascita',
 	fieldNationality: 'Nazionalità',
 
+	datePickerPlaceholder: 'Seleziona data',
+	datePickerClear: 'Cancella',
+
 	fieldJobTitle: 'Ruolo',
 	fieldOrganization: 'Organizzazione',
 	fieldStartDate: 'Data inizio',
