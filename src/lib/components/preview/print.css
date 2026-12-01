@@ -1,0 +1,285 @@
+/* CV sheet tokens + print rules. Screen frame chrome lives on .cv-preview-pane. */
+
+.cv-sheet {
+  --cv-font-display: "Newsreader", "Times New Roman", serif;
+  --cv-font-body: "Source Sans 3", "Helvetica Neue", sans-serif;
+  --cv-ink: #1c1917;
+  --cv-ink-muted: #57534e;
+  --cv-rule: #d6d3d1;
+  --cv-bg: #ffffff;
+  /* Deep teal — editorial accent on the stone sheet (not purple/glow). */
+  --cv-accent: #0f4c5c;
+
+  box-sizing: border-box;
+  width: min(210mm, 100%);
+  margin-inline: auto;
+  padding: 16mm;
+  background: var(--cv-bg);
+  color: var(--cv-ink);
+  font-family: var(--cv-font-body);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  border: 1px solid var(--cv-rule);
+  box-shadow:
+    0 1px 2px rgb(28 25 23 / 4%),
+    0 12px 28px rgb(28 25 23 / 6%);
+}
+
+.cv-sheet *,
+.cv-sheet *::before,
+.cv-sheet *::after {
+  box-sizing: border-box;
+}
+
+.cv-sheet__name {
+  margin: 0;
+  font-family: var(--cv-font-body);
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--cv-accent);
+}
+
+.cv-sheet__doc-label {
+  margin: 0.15rem 0 0;
+  font-family: var(--cv-font-body);
+  font-size: 10.5pt;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--cv-ink-muted);
+}
+
+.cv-sheet__meta {
+	margin: 0.35rem 0 0;
+	color: var(--cv-ink-muted);
+	font-size: 9.5pt;
+}
+
+.cv-sheet__header {
+	padding-bottom: 0.85rem;
+	margin-bottom: 1.25rem;
+}
+
+.cv-section {
+  margin-bottom: 2.75rem;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section__title {
+	margin: 0 0 0.7rem;
+	padding-bottom: 0.3rem;
+	border-bottom: 1px solid var(--cv-rule);
+	font-family: var(--cv-font-body);
+	font-size: 12.5pt;
+	font-weight: 600;
+	color: var(--cv-accent);
+	break-after: avoid;
+	page-break-after: avoid;
+}
+
+.cv-entry {
+  margin-bottom: 1.65rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.cv-entry__title {
+  margin: 0;
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--cv-ink);
+}
+
+.cv-entry__org {
+  margin: 0.15rem 0 0;
+  font-size: 10pt;
+  font-weight: 500;
+  color: var(--cv-ink);
+}
+
+.cv-entry__location {
+  font-weight: 400;
+  color: var(--cv-ink-muted);
+}
+
+.cv-entry__meta {
+  margin: 0.2rem 0 0;
+  font-size: 9pt;
+  color: var(--cv-ink-muted);
+}
+
+.cv-entry__bullets {
+  margin: 0.4rem 0 0;
+  padding-left: 0;
+  list-style: none;
+  opacity: 0.5;
+}
+
+.cv-entry__bullets li {
+  margin-bottom: 0.2rem;
+}
+
+.cv-entry__bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry__links {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 9pt;
+  line-height: 1.55;
+}
+
+.cv-entry__links li {
+  display: inline;
+}
+
+.cv-entry__links li:not(:last-child)::after {
+  content: '  •  ';
+  color: var(--cv-ink-muted);
+  text-decoration: none;
+}
+
+.cv-entry__links a {
+  color: var(--cv-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
+
+.cv-skills-group {
+  margin-bottom: 0.65rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-skills-group:last-child {
+  margin-bottom: 0;
+}
+
+.cv-skills-group__label {
+  margin: 0 0 0.2rem;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--cv-ink);
+}
+
+.cv-skills-group__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cv-ink-muted);
+  font-size: 9.5pt;
+}
+
+.cv-skills-group__list li {
+  display: inline;
+}
+
+.cv-skills-group__list li:not(:last-child)::after {
+  content: " · ";
+}
+
+.cv-skill__level {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Tab chrome is .no-print; collapse tabbed workspace so the sheet uses full page width */
+  .cv-workspace {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  [data-slot="tabs-list"] {
+    display: none !important;
+  }
+
+  .cv-preview-pane {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .cv-preview-pane__frame {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .cv-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-section__title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-skills-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
