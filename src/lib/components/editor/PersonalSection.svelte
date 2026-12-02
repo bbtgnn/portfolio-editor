@@ -15,7 +15,7 @@
 <section class="space-y-4">
 	<h2 class="text-base leading-snug font-medium">{t('sectionPersonal')}</h2>
 
-	<Card.Root>
+	<Card.Root class="overflow-visible">
 		<Card.Content class="space-y-6">
 			<div class="space-y-2">
 				<Label for="personal-full-name">{t('fieldFullName')}</Label>

@@ -72,8 +72,16 @@
 			return toCalendarDate(value);
 		},
 		set value(next: DateValue | undefined) {
+			const nextKey = next?.toString() ?? '';
+			const prevKey = toCalendarDate(value)?.toString() ?? '';
+			// Calendar bind often re-writes the current value on mount; ignore no-ops
+			// so we don't immediately close the popover.
+			if (nextKey === prevKey) {
+				if (next) calendarPlaceholder = next;
+				return;
+			}
 			if (next) calendarPlaceholder = next;
-			onValueChange(next ? next.toString() : undefined);
+			onValueChange(next ? nextKey : undefined);
 			open = false;
 		}
 	};

@@ -55,7 +55,7 @@
 	}
 </script>
 
-<Card.Root>
+<Card.Root class="overflow-visible">
 	<Card.Header>
 		<ReorderControls
 			{index}
